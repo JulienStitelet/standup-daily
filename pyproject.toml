@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "standup-daily"
+version = "0.1.0"
+description = "CLI standup meeting tool: record voice, transcribe, summarize with a local LLM"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["standup", "cli", "whisper", "ollama", "productivity"]
+
+dependencies = [
+    "sounddevice>=0.4.6",
+    "soundfile>=0.12.1",
+    "numpy>=1.24.0",
+    "faster-whisper>=1.0.0",
+    "requests>=2.31.0",
+]
+
+[project.scripts]
+standup = "standup.main:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-mock>=3.12.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["standup"]
